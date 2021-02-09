@@ -2,7 +2,7 @@
 
 ### Instructions on how to run the slack-moderation app on local machine with the testing slack (cv-testing.slack.com)
 1. Download this repository from GitHub.
-2. Downlaod and install `Vagrant` and `Virtualbox`.
+2. Download and install `Vagrant` and `Virtualbox`.
 3. On the slack-moderation app:
    1. Add to Vagrantfile `master_config.vm.network "forwarded_port", guest: 8000, host: 8001` (below the other master_config.vm.network).
       * This means that in your local machine when you access port 8001 you are accessing port 8000 on your virtual machine.
@@ -21,13 +21,10 @@
 7. To run django server: 
    1. Run on the ssh terminal `./manage.py runserver 0.0.0.0:8000`
 8. Go to `localhost:8001/accounts/auth/`
-9. Using the button add to slack all the channels of cv-testing (This connects the slack-moderation app with each channel on your slack).
+9. Using the button "Add to slack" add all the channels of cv-testing (This connects the slack-moderation app with each channel on your slack).
 10. On the slack app configuration page (https://api.slack.com/apps/A01MPUC4S3S/interactive-messages) change the request URL to `http://<your_public_ip>:8001/moderations/slack/response/`. 
-      * When you click on any button on the slack messages (for example reject or approve) a post request is sent to this ip. The slack-app receive it and depending on which button was clicked acts upon it.
+      * When you click on any button on the slack messages (for example reject or approve) a post request is sent to this ip. The slack-app receives it and depending on which button was clicked acts upon it.
       * On this point you may have to open the 8001 port on your router
-
-
-
 
 ### For lack of a better place to put this, I'll put in some instructions for SSL certificate management here:
 #### Steps to cycle an SSL certificate:
