@@ -5,7 +5,6 @@
 2. Download and install `Vagrant` and `Virtualbox`.
 3. On the slack-moderation app:
    1. Add to Vagrantfile `master_config.vm.network "forwarded_port", guest: 8000, host: 8001` (below the other master_config.vm.network). This means that in your local machine when you access port 8001 you are accessing port 8000 on your virtual machine.
-   2. On src/moderations/tasks.py remove both `@background`.
 4. On careervillage app:
    1. Add to careervillage/settings/base.py: 
       * `ENABLE_SLACK_UPDATES = True`
