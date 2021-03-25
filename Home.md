@@ -15,11 +15,12 @@
 5. To enter the virtual machine via `ssh`: 
    1. On another terminal run `vagrant global-status` 
    2. Run `vagrant ssh <id>` (using the id that you get on last command)
-6. To run django server: 
+6. Replace the following variables with the API keys: SOCIAL_AUTH_SLACK_KEY, SOCIAL_AUTH_SLACK_SECRET
+7. To run django server: 
    1. Run on the ssh terminal `./manage.py runserver 0.0.0.0:8000`
-7. Go to `localhost:8001/accounts/auth/`
-8. Using the button "Add to slack" add all the channels of cv-testing (This connects the slack-moderation app with each channel on your slack).
-9. On the slack app configuration page (https://api.slack.com/apps/A01MPUC4S3S/interactive-messages) change the request URL to `http://<your_public_ip>:8001/moderations/slack/response/`. 
+8. Go to `localhost:8001/accounts/auth/`
+9. Using the button "Add to slack" add all the channels of cv-testing (This connects the slack-moderation app with each channel on your slack).
+10. On the slack app configuration page (https://api.slack.com/apps/A01MPUC4S3S/interactive-messages) change the request URL to `http://<your_public_ip>:8001/moderations/slack/response/`. 
       * When you click on any button on the slack messages (for example reject or approve) a post request is sent to this ip. The slack-app receives it and depending on which button was clicked acts upon it.
       * On this point you may have to open the 8001 port on your router
       * If it's not working at this point you can try to delete the @background(schedule=) on tasks.py
