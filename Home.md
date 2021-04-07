@@ -23,7 +23,6 @@
 10. On the slack app configuration page (https://api.slack.com/apps/A01MPUC4S3S/interactive-messages) change the request URL to `http://<your_public_ip>:8001/moderations/slack/response/`. 
       * When you click on any button on the slack messages (for example reject or approve) a post request is sent to this ip. The slack-app receives it and depending on which button was clicked acts upon it.
       * On this point you may have to open the 8001 port on your router
-      * If it's not working at this point you can try to delete the @background(schedule=) on tasks.py
 
 
 ### Instructions on how to deploy changes in slack-moderation
