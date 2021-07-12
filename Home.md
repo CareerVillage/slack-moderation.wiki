@@ -1,28 +1,22 @@
 # Welcome to the slack-moderation wiki!
 
 ### Instructions on how to run the slack-moderation app on local machine with the testing slack (cv-testing.slack.com)
-1. Download this repository from GitHub.
-2. Download and install `Vagrant` and `Virtualbox`.
+1. The packages that are needed are git, docker, docker-compose.
+2. Clone this repository
 3. On careervillage app:
    1. Add to careervillage/settings/base.py: 
       * `ENABLE_SLACK_UPDATES = True`
       * `MODERATION_SERVICE_AUTH_PASSWORD = ''`
    2. Change in careervillage/settings/notifications.py:
-      * `MODERATION_SERVICE_URL = ‘http://<your_local_ip>:8001/’` (example: http://192.168.0.100:8001/)
-         * When you access port 8001 you are accessing port 8000 on your virtual machine. This is specified on Vagrantfile: `master_config.vm.network "forwarded_port", guest: 8000, host: 8001`.
-4. Run on console `vagrant up`
-   * If you get the following error: There was an error while executing 'VBoxManage', a CLI used by Vagrant. The solution on MAC: go to System Preferences - Security & Privacy - at the bottom if it says that a software was block from loading: click on Allow and restart (https://www.howtogeek.com/wp-content/uploads/2020/02/Security-Privacy-Window.png)
-5. To enter the virtual machine via `ssh`: 
-   1. On another terminal run `vagrant global-status` 
-   2. Run `vagrant ssh <id>` (using the id that you get on last command)
-6. Replace the following variables with the API keys: SOCIAL_AUTH_SLACK_KEY, SOCIAL_AUTH_SLACK_SECRET
-7. To run django server: 
-   1. Run on the ssh terminal `./manage.py runserver 0.0.0.0:8000`
-8. Go to `localhost:8001/accounts/auth/`
-9. Using the button "Add to slack" add all the channels of cv-testing (This connects the slack-moderation app with each channel on your slack).
-10. On the slack app configuration page (https://api.slack.com/apps/A01MPUC4S3S/interactive-messages) change the request URL to `http://<your_public_ip>:8001/moderations/slack/response/`. 
+      * `MODERATION_SERVICE_URL = ‘http://<your_local_ip>:8000/’` (example: http://192.168.0.100:8000/)
+4. Add at the end of the file `src/moderation/settings/local.py` the following variables with their corresponded API keys: SOCIAL_AUTH_SLACK_KEY, SOCIAL_AUTH_SLACK_SECRET
+5. Run on console `docker-compose build`
+6. Run on console `docker-compose up`
+7. Go to `localhost:8000/accounts/auth/`
+8. Using the button "Add to slack" add all the channels of cv-testing (This connects the slack-moderation app with each channel on your slack).
+9. On the slack app configuration page (https://api.slack.com/apps/A01MPUC4S3S/interactive-messages) change the request URL to `http://<your_public_ip>:8000/moderations/slack/response/`. 
       * When you click on any button on the slack messages (for example reject or approve) a post request is sent to this ip. The slack-app receives it and depending on which button was clicked acts upon it.
-      * On this point you may have to open the 8001 port on your router
+      * **On this point you may have to open the 8000 port on your router**
 
 
 ### Instructions on how to deploy changes in slack-moderation
