@@ -1,4 +1,4 @@
-## Instructions on how to run the slack-moderation app on local machine with the testing slack (cv-testing.slack.com)
+### Instructions on how to run the slack-moderation app on local machine with the testing slack (cv-testing.slack.com)
 1. The packages that are needed are git, docker, docker-compose.
 2. Clone this repository
 3. On careervillage app:
