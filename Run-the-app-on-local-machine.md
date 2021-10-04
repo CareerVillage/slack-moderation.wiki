@@ -55,6 +55,6 @@ On the Careervillage app:
     MODERATION_SERVICE_AUTH_PASSWORD = ''
     ```
 2. Change in careervillage/settings/notifications.py:
-    * `MODERATION_SERVICE_URL = ‘http://<your_local_ip>:8000/’` (example: http://192.168.0.100:8000/)
+    * `MODERATION_SERVICE_URL = ‘http://<your_local_ip>:8000/’` (example: `MODERATION_SERVICE_URL = 'http://192.168.0.100:8000/'`)
 
-#### B. If you will send the request to the slack app via Postman or something similar, follow the steps on the "Send manual POST Request to the App" section, on this documentation.
+#### B. If you will send the request to the slack app via Postman or something similar, follow the steps on the [[Send manual POST Request to the App]] section, on this documentation.
