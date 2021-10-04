@@ -1,4 +1,4 @@
-### Instructions on how to run the slack-moderation app on local machine
+## Instructions on how to run the slack-moderation app on local machine
 1. The packages that are needed are git, docker, docker-compose and ngrok.
 2. Run on console `ngrok http 8000`. On the next steps, you will need to use the url that is next to Forwarding and starts with https (from now on we will refer to this as "[ngrok-url]").
 3. Go to https://slack.com and create a new workspace
