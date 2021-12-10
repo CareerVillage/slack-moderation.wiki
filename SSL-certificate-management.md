@@ -16,8 +16,8 @@ Steps:
 2. sudo su
 3. cd /home/moderation/moderation/data
 4. openssl req -out slack-moderation.csr -key moderation_ssl_key -new
-
-```You are about to be asked to enter information that will be incorporated
+```
+You are about to be asked to enter information that will be incorporated
 into your certificate request.
 What you are about to enter is what is called a Distinguished Name or a DN.
 There are quite a few fields but you can leave some blank
@@ -30,8 +30,8 @@ Locality Name (eg, city) []:Palo Alto
 Organization Name (eg, company) [Internet Widgits Pty Ltd]:CareerVillage.org
 Organizational Unit Name (eg, section) []:
 Common Name (e.g. server FQDN or YOUR name) []:slack-moderation.com
-Email Address []:jared@careervillage.org ```
-
+Email Address []:jared@careervillage.org
+```
 5. send csr contents to Jared for signing
 6. Once the crt and ca_bundle are available: combine crt and ca_bundle contents (no new line at the end of file) into moderation_ssl_crt using cat or vim.
 7. sudo service nginx restart.
