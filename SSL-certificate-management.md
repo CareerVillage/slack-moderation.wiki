@@ -8,7 +8,7 @@
 7. Verify in browser.
 8. Celebrate what you've achieved over the past 2.5 hours. You earned it.
 
-### Renewing a the certificate
+### Renewing a certificate
 
 Steps:
 
