@@ -8,7 +8,7 @@
 * `mv docker-compose.pro.yml docker-compose.override.yml`
 * `mv Dockerfile.prod Dockerfile`
 * `mv nginx/production/Dockerfile nginx/Dockerfile`
-* `mv nginx/production/nginx.conf nginx/nginx.con`f
+* `mv nginx/production/nginx.conf nginx/nginx.conf`
 6. Make sure 
 * **.env** and **.envkey** file are created inside **/slack-moderation**
 * **moderation_ssl_key** y **moderation_ssl_crt** are created inside **nginx/data/certs/**
