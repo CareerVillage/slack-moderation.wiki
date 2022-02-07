@@ -1,11 +1,10 @@
 ### Instructions on how to deploy changes in slack-moderation
 
-1. Connect through SSH to the server (run `ssh -i {path/to/key} ubuntu@52.91.234.54`)
-2. run `sudo su moderation`
-3. run `git status` and `git branch` to be sure you are in the branch master and there aren't changes in the server that are not in the repo
-4. If the are some changes in server committed in a separate branch and merge it with the new changes to deploy resolving all the possible conflicts
-5. run `git pull https://github.com/CareerVillage/slack-moderation.git` (need credentials to pull changes)
-6. exit virtual env
-7. run `sudo supervisorctl restart all`
-
-Notes: If you need to change the supervisorctl configuration (any file on the path /etc/supervisor) before run step 7 you need to reload the configuration running `sudo supervisorctl reread` and `sudo supervisorctl reload`
+1. Connect through SSH to the server (run `ssh -i {path/to/key} ubuntu@<ip-address>`)
+3. Run `git status` and `git branch` to be sure you are in the branch master
+4. Pull the new changes from master
+5. On this step we recommend you stop celery on careervillage so no new content gets send to the moderation app. You can do this by running  `docker stop careervillage_celery_worker_1` on the careervillage server 
+6. Run `docker-compose down`
+7. Run `docker-compose build`
+8. Run `docker-compose up -d`
+9. On this step you can start celery again so all the content that got generated gets sended. You can do this by running `docker start careervillage_celery_worker_1` on the careervillage server
