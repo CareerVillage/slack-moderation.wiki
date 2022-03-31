@@ -1,6 +1,7 @@
 ### Instructions on how to deploy changes in slack-moderation
 
 1. Connect through SSH to the server (run `ssh -i {path/to/key} ubuntu@<ip-address>`)
+2. `cd slack-moderation/`
 3. Run `git status` and `git branch` to be sure you are in the branch master
 4. Restore all not staged changes with: `git restore .`
 5. Pull the new changes from master
