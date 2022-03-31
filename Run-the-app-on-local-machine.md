@@ -31,10 +31,11 @@ SOCIAL_AUTH_SLACK_KEY = 'Here put the "Client ID" Slack API Key'
 SOCIAL_AUTH_SLACK_SECRET = 'Here put the "Client Secret" Slack API Key'
 SOCIAL_AUTH_SLACK_SCOPE = ['incoming-webhook', 'chat:write:user', 'chat:write:bot', 'channels:history', 'groups:history', 'mpim:history', 'im:history']
 ```
-7. Run on console `docker-compose build`
-8. Run on console `docker-compose up`
-9. Go to `[ngrok-url]/accounts/auth/`
-10. Using the button "Add to slack" add the channels 5 channels you created at the start (This connects the slack-moderation app with each channel on your slack).
+7. In the file `src/docker-entrypoint.sh` change the 8th line to `until pg_isready -h ${POSTGRES_HOST} -U ${POSTGRES_USER} -d ${POSTGRES_DB} -p 5433 ; do`
+8. Run on console `docker-compose build`
+9. Run on console `docker-compose up`
+10. Go to `[ngrok-url]/accounts/auth/`
+11. Using the button "Add to slack" add the channels 5 channels you created at the start (This connects the slack-moderation app with each channel on your slack).
     * If when you press the button you see an error that says: "Invalid permissions requested. invalid_scope". You will need to modify the current url, removing "%2Cidentity.basic%2Cidentity.email" from the scope parameter and writing "identity.basic%2Cidentity.email" in the user_scope parameter.
 
         So if your urls is something like this:
@@ -43,7 +44,7 @@ SOCIAL_AUTH_SLACK_SCOPE = ['incoming-webhook', 'chat:write:user', 'chat:write:bo
         You will need to modify it to be something like this:
 `https://cv-testing-workspace.slack.com/oauth?.....&scope=incoming-webhook.....%2Cim%3Ahistory&user_scope=identity.basic%2Cidentity.email&redirect_uri=.....`
 
-11. Send requests:
+12. Send requests:
 
 #### A. If you will send the requests to the slack app via the Careervillage webpage, follow this steps:
 
