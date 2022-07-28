@@ -34,7 +34,7 @@ SOCIAL_AUTH_SLACK_SCOPE = ['incoming-webhook', 'chat:write:user', 'chat:write:bo
 7. In the file `src/docker-entrypoint.sh` change the 8th line to `until pg_isready -h ${POSTGRES_HOST} -U ${POSTGRES_USER} -d ${POSTGRES_DB} -p 5433 ; do`
 8. Run on console `docker-compose build`
 9. Run on console `docker-compose up`
-10. Go to `[ngrok-url]/accounts/auth/`
+10. Go to `[ngrok-url]/accounts/auth/` (If it asks you to login to an ngrok account, do it and setup your token as the instructions say)
 11. Using the button "Add to slack" add the channels 5 channels you created at the start (This connects the slack-moderation app with each channel on your slack).
     * If when you press the button you see an error that says: "Invalid permissions requested. invalid_scope". You will need to modify the current url, removing "%2Cidentity.basic%2Cidentity.email" from the scope parameter and writing "identity.basic%2Cidentity.email" in the user_scope parameter.
 
