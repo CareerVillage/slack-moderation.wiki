@@ -4,7 +4,7 @@
 3. Buy a cert.
 4. Activate it on their website (which requires getting the CSR from /slack-moderation/nginx/data/certs/ and putting that into Namecheap, then proving that you control the domain using one of their methods such as DNS settings or email verification).
 5. Namecheap gives a downloadable ZIP file with a new crt for this domains and a bundle of certificates in another folder. You have to create a new crt that copy pastes the domain-specfic crt at the TOP and the bundle below it (no new line at the end of file) using cat or vim. That new crt file goes into /slack-moderation/nginx/data/certs/ as well
-6. run `docker-compose build` and `docker-compose up`
+6. run `docker-compose build --no-cache` and `docker-compose up`
 7. Verify in browser.
 8. Celebrate what you've achieved over the past 2.5 hours. You earned it.
 
