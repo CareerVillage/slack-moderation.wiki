@@ -2,7 +2,7 @@
 1. The packages that are needed are git, docker, docker-compose and ngrok.
 2. Run on console `ngrok http 8000`. On the next steps, you will need to use the url that is next to Forwarding and starts with https (from now on we will refer to this as "[ngrok-url]").
 3. Go to https://slack.com and create a new workspace
-    1. Create 5 channels named: mod-approved, mod-flagged, mod-inbox, mod-leaderboard and mod-resolved
+    1. In the workspace create 5 channels named: mod-approved, mod-flagged, mod-inbox, mod-leaderboard and mod-resolved
 4. Go to https://api.slack.com/apps click on create a new app. When it asks "Choose how you’d like to configure your app’s scopes and settings." select "From scratch". For the workspace select the one you created before. Then inside the app configuration do the following:
     1. Go to Incoming Webhooks and activate it
     2. Go to Interactivity & Shortcuts, turn on Interactivity. And under Request URL insert https://[your_public_ip]:8000/moderations/slack/response/
@@ -17,7 +17,7 @@
             * Under "Bot Token Scopes": channels:history - chat:write - commands - groups:history - im:history - incoming-webhook - mpim:history
             * Under "User Token Scopes": identity.basic - identity.email
         3. Under "OAuth Tokens for Your Workspace", select "Install to Workspace". Select "General" as the channel and click "Allow".
-5. Clone this repository (until production is dockerized, base every new branch on the branch named "develop")
+5. Clone this repository
 6. Create a file named local.py under 'src/moderation/settings/', and add the following with the corresponded 2 API keys (to find the API keys go to "Basic Information" in the slack app configuration):
 
 ```
