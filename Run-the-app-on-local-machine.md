@@ -5,7 +5,7 @@
     1. In the workspace create 5 channels named: mod-approved, mod-flagged, mod-inbox, mod-leaderboard and mod-resolved
 4. Go to https://api.slack.com/apps click on create a new app. When it asks "Choose how you’d like to configure your app’s scopes and settings." select "From scratch". For the workspace select the one you created before. Then inside the app configuration do the following:
     1. Go to Incoming Webhooks and activate it
-    2. Go to Interactivity & Shortcuts, turn on Interactivity. And under Request URL insert https://[your_public_ip]:8000/moderations/slack/response/
+    2. Go to Interactivity & Shortcuts, turn on Interactivity. And under Request URL insert https://[ngrok-url]/moderations/slack/response/
       * When you click on any button on the slack messages (for example reject or approve) a post request is sent to this ip. The slack-app receives it and depending on which button was clicked acts upon it. **If it doesn't do that when you press the buttons, you may have to open the 8000 port on your router.**
     3. Go to Slash Commands, create a new command with the following fields:
         * Command: /stats
