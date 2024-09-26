@@ -16,6 +16,6 @@
 On the Careervillage app:
         
 1. Go to `/app/careervillage/settings/settings_env.py` and modify the variable `MODERATION_SERVICE_URL` inside the `if ENVIRONMENT == 'development'` to match your router local ip + `:8000`.
-2. Change in careervillage/settings/notifications.py:
+2. In the same `settings_env.py` set the variable `ENABLE_SLACK_UPDATES` to `True`.
 
 #### B. If you will send the request to the slack app via Postman or something similar, follow the steps on the [[Send manual POST Request to the App]] section, on this documentation.
