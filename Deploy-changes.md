@@ -19,8 +19,8 @@
 * For production only:
     * **moderation_ssl_key** y **moderation_ssl_crt** are created inside **nginx/data/certs/**
 
-9. On this step we recommend you to stop celery on careervillage so no new content gets send to the moderation app. You can do this by running `docker stop careervillage_celery_worker_1` on the careervillage server
+9. On this step we recommend you to stop celery on careervillage so no new content gets send to the moderation app. You can do this by running `docker stop careervillage-celery_worker-1` on the careervillage server
 10. Run `docker compose down`
 11. Run `docker compose build` (If on this step you get an error of permission denied, run `sudo chmod 666 /var/run/docker.sock`)
 12. Run `docker compose up -d`
-13. On this step you can start celery again so all the content that got generated during this time gets send. You can do this by running `docker start careervillage_celery_worker_1` on the careervillage server
+13. On this step you can start celery again so all the content that got generated during this time gets send. You can do this by running `docker start careervillage-celery_worker-1` on the careervillage server
