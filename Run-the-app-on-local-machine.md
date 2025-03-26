@@ -16,6 +16,7 @@ INFISICAL_ENVIRONMENT_SLUG=development
 ```
 
 The first 2 will be provided by a developper with admin access to Infisical. The 3rd one can also be provided like the first 2 or you can go to [app.infisical.com](http://app.infisical.com/), select the Q&A project, select “Project Settings” at the left and then click the “Copy Project ID” button.
+
 7. Go to `/src/moderation/settings/base.py` and change the `CV_BASE_URL` variable inside `if ENVIRONMENT == "DEVELOPMENT"`, to match your router local ip + `:8080`
 8. Run on console `docker compose build`
 9. Run on console `docker compose up`
