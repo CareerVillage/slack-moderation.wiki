@@ -15,7 +15,7 @@
 
 6. Make sure
 * For staging and production:
-    * **.env** and **.envkey** file are created inside **/slack-moderation**
+    * **.env** file are created inside **/slack-moderation**
 * For production only:
     * **moderation_ssl_key** y **moderation_ssl_crt** are created inside **nginx/data/certs/**
 
