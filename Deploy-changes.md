@@ -10,14 +10,11 @@
 * For staging and production:
     * `mv docker-compose.pro.yml docker-compose.override.yml`
 * For production only:
-    * `mv nginx/production/Dockerfile nginx/Dockerfile`
     * `mv nginx/production/nginx.conf nginx/nginx.conf`
 
 6. Make sure
 * For staging and production:
     * **.env** file are created inside **/slack-moderation**
-* For production only:
-    * **moderation_ssl_key** y **moderation_ssl_crt** are created inside **nginx/data/certs/**
 
 9. On this step we recommend you to stop celery on careervillage so no new content gets send to the moderation app. You can do this by running `docker stop careervillage-celery_worker-1` on the careervillage server
 10. Run `docker compose down`
