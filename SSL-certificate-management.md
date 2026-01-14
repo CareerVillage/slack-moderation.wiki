@@ -1,3 +1,6 @@
+Since CV-1269 AWS handles SSL certificate renovation automatically
+
+# OLD:
 ### Steps to cycle an SSL certificate:
 1. Go to /slack-moderation/nginx/data/certs/
 2. In that location you have to have the crt file and the key. To cycle those, go to the certificate provider (in our case, namecheap. Instructions below.).
